@@ -1,0 +1,13 @@
+"use client";
+
+import { LazyMotion, MotionConfig, domAnimation } from "motion/react";
+
+// LazyMotion + domAnimation : on charge seulement la partie utile de Framer Motion
+// reducedMotion="user" : respecte le réglage "réduire les animations"
+export default function MotionProvider({ children }: { children: React.ReactNode }) {
+  return (
+    <LazyMotion features={domAnimation}>
+      <MotionConfig reducedMotion="user">{children}</MotionConfig>
+    </LazyMotion>
+  );
+}
