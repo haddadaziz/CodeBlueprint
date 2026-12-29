@@ -20,13 +20,13 @@ export const patterns: Pattern[] = [
     title: "Singleton",
     summary: "Garantir qu'une classe n'a qu'une seule instance, partagée par toute l'application.",
     category: "creational",
-    imageAlt: "Schéma du Singleton : la page produit et le menu utilisent la même instance de Panier.",
+    imageAlt: "Schéma du Singleton : la page produit et le menu utilisent la même instance de Panier.",
     problem: [
-      "Dans une boutique en ligne, le panier est utilisé à plusieurs endroits : la page produit, le menu, la page de paiement. Si chaque partie du site crée son propre panier avec « new Panier() », on se retrouve avec plusieurs paniers différents.",
+      "Dans une boutique en ligne, le panier est utilisé à plusieurs endroits : la page produit, le menu, la page de paiement. Si chaque partie du site crée son propre panier avec « new Panier() », on se retrouve avec plusieurs paniers différents.",
       "Le client ajoute un clavier, mais le menu affiche toujours zéro article. Il faut donc un moyen d'être sûr que tout le monde travaille avec le même objet.",
     ],
     principle: [
-      "La classe garde elle-même son unique instance dans un attribut statique. Son constructeur est privé, donc personne ne peut faire « new » depuis l'extérieur.",
+      "La classe garde elle-même son unique instance dans un attribut statique. Son constructeur est privé, donc personne ne peut faire « new » depuis l'extérieur.",
       "Pour obtenir l'objet, on passe par une méthode statique, souvent appelée getInstance(). Au premier appel, elle crée l'objet. Aux appels suivants, elle renvoie celui qui existe déjà.",
     ],
     codeExplanation:
@@ -37,7 +37,7 @@ export const patterns: Pattern[] = [
       "L'objet est créé seulement au moment où on en a besoin.",
     ],
     limits: [
-      "C'est presque une variable globale : on ne voit pas facilement qui la modifie.",
+      "C'est presque une variable globale : on ne voit pas facilement qui la modifie.",
       "Les tests sont plus compliqués, car l'état reste entre deux tests.",
       "Côté serveur, une instance partagée peut mélanger les données de plusieurs utilisateurs.",
     ],
@@ -52,13 +52,13 @@ export const patterns: Pattern[] = [
     title: "Factory Method",
     summary: "Laisser les sous-classes décider quel objet il faut créer.",
     category: "creational",
-    imageAlt: "Schéma de Factory Method : le service comptable crée une facture et le service juridique crée un contrat.",
+    imageAlt: "Schéma de Factory Method : le service comptable crée une facture et le service juridique crée un contrat.",
     problem: [
-      "Une entreprise a un logiciel qui traite des factures. Le code contient « new Facture() » un peu partout. Un jour, le service juridique veut utiliser le même logiciel pour ses contrats.",
-      "On peut ajouter des « if » pour choisir entre une facture et un contrat, mais il faudra recommencer pour chaque nouveau type de document. Le code devient long et on risque de casser ce qui marchait.",
+      "Une entreprise a un logiciel qui traite des factures. Le code contient « new Facture() » un peu partout. Un jour, le service juridique veut utiliser le même logiciel pour ses contrats.",
+      "On peut ajouter des « if » pour choisir entre une facture et un contrat, mais il faudra recommencer pour chaque nouveau type de document. Le code devient long et on risque de casser ce qui marchait.",
     ],
     principle: [
-      "On remplace le « new » par un appel à une méthode, par exemple creerDocument(). La classe de base ne connaît que l'interface Document, elle ne sait pas quel objet elle va recevoir.",
+      "On remplace le « new » par un appel à une méthode, par exemple creerDocument(). La classe de base ne connaît que l'interface Document, elle ne sait pas quel objet elle va recevoir.",
       "Chaque sous-classe écrit sa version de cette méthode et renvoie le document qui lui convient. Pour ajouter un nouveau type, on ajoute une classe au lieu de modifier les anciennes.",
     ],
     codeExplanation:
@@ -83,7 +83,7 @@ export const patterns: Pattern[] = [
     title: "Adapter",
     summary: "Faire travailler ensemble deux classes qui n'ont pas la même interface.",
     category: "structural",
-    imageAlt: "Schéma de l'Adapter : l'application parle à MeteoAdapter, qui appelle le service américain.",
+    imageAlt: "Schéma de l'Adapter : l'application parle à MeteoAdapter, qui appelle le service américain.",
     problem: [
       "Notre application affiche la météo en degrés Celsius. On trouve une bibliothèque pratique, mais elle donne les températures en Fahrenheit et ses méthodes n'ont pas les mêmes noms que les nôtres.",
       "On ne peut pas modifier cette bibliothèque. Et si on change toute notre application pour elle, il faudra tout refaire le jour où on choisira un autre service.",
@@ -93,7 +93,7 @@ export const patterns: Pattern[] = [
       "Quand on appelle l'adaptateur, il traduit la demande, appelle la bibliothèque, puis convertit le résultat. C'est la même idée qu'un adaptateur de prise quand on voyage.",
     ],
     codeExplanation:
-      "La fonction afficherMeteo() ne connaît que l'interface Meteo. Elle ne sait pas que la température venait d'un service en Fahrenheit : l'adaptateur a fait la conversion.",
+      "La fonction afficherMeteo() ne connaît que l'interface Meteo. Elle ne sait pas que la température venait d'un service en Fahrenheit : l'adaptateur a fait la conversion.",
     advantages: [
       "On réutilise une classe existante sans la modifier.",
       "La conversion est à un seul endroit.",
@@ -114,13 +114,13 @@ export const patterns: Pattern[] = [
     title: "Decorator",
     summary: "Ajouter des fonctionnalités à un objet en l'enveloppant, sans modifier sa classe.",
     category: "structural",
-    imageAlt: "Schéma du Decorator : les olives enveloppent le fromage, qui enveloppe la pizza simple.",
+    imageAlt: "Schéma du Decorator : les olives enveloppent le fromage, qui enveloppe la pizza simple.",
     problem: [
-      "Une pizzeria propose une pizza simple et des suppléments : fromage, olives, champignons. On pourrait créer une classe PizzaFromage, une classe PizzaOlives, puis une classe PizzaFromageOlives.",
+      "Une pizzeria propose une pizza simple et des suppléments : fromage, olives, champignons. On pourrait créer une classe PizzaFromage, une classe PizzaOlives, puis une classe PizzaFromageOlives.",
       "Avec trois suppléments, il y a déjà huit combinaisons possibles. À chaque nouveau supplément, le nombre de classes double. Ce n'est pas possible à maintenir.",
     ],
     principle: [
-      "Chaque supplément devient un décorateur : une petite classe qui contient une pizza et qui respecte la même interface que la pizza.",
+      "Chaque supplément devient un décorateur : une petite classe qui contient une pizza et qui respecte la même interface que la pizza.",
       "Le décorateur appelle l'objet qu'il contient, puis ajoute sa part (un texte, un prix). Comme il est lui-même une pizza, on peut le mettre dans un autre décorateur et combiner les suppléments comme on veut.",
     ],
     codeExplanation:
@@ -145,7 +145,7 @@ export const patterns: Pattern[] = [
     title: "Observer",
     summary: "Prévenir automatiquement plusieurs objets quand quelque chose change.",
     category: "behavioral",
-    imageAlt: "Schéma de l'Observer : la chaîne envoie une notification à Sara et à Omar.",
+    imageAlt: "Schéma de l'Observer : la chaîne envoie une notification à Sara et à Omar.",
     problem: [
       "Des étudiants suivent une chaîne vidéo. Pour savoir si une nouvelle vidéo est sortie, ils peuvent aller voir la page toutes les heures, mais la plupart du temps ils y vont pour rien.",
       "À l'inverse, la chaîne pourrait écrire à tout le monde, même à ceux qui ne sont pas intéressés. Il faut un moyen de prévenir seulement les bonnes personnes, au bon moment.",
@@ -176,24 +176,24 @@ export const patterns: Pattern[] = [
     title: "Strategy",
     summary: "Choisir entre plusieurs façons de faire la même chose, même pendant l'exécution.",
     category: "behavioral",
-    imageAlt: "Schéma de Strategy : la commande utilise une livraison standard, express ou un retrait en magasin.",
+    imageAlt: "Schéma de Strategy : la commande utilise une livraison standard, express ou un retrait en magasin.",
     problem: [
-      "Une boutique calcule les frais de livraison. Au début, il y a un seul tarif. Ensuite on ajoute la livraison express, puis le retrait en magasin, et la méthode frais() se remplit de « if » et de « else ».",
+      "Une boutique calcule les frais de livraison. Au début, il y a un seul tarif. Ensuite on ajoute la livraison express, puis le retrait en magasin, et la méthode frais() se remplit de « if » et de « else ».",
       "Chaque nouveau mode de livraison oblige à modifier cette méthode. Une erreur dans un tarif peut casser tous les autres.",
     ],
     principle: [
-      "On sort chaque calcul dans sa propre classe. Toutes ces classes respectent la même interface : ce sont les stratégies.",
+      "On sort chaque calcul dans sa propre classe. Toutes ces classes respectent la même interface : ce sont les stratégies.",
       "La commande garde une référence vers une stratégie et lui demande le résultat. Elle ne sait pas comment il est calculé. Pour changer le calcul, on lui donne une autre stratégie.",
     ],
     codeExplanation:
       "C'est la même commande de 3 kg à chaque fois. On change seulement la stratégie, et les frais passent de 26 à 65, puis à 0.",
     advantages: [
-      "On évite les longues suites de « if ».",
+      "On évite les longues suites de « if ».",
       "Chaque calcul peut être testé séparément.",
       "On change de comportement pendant l'exécution.",
     ],
     limits: [
-      "Pour deux cas simples, un « if » suffit largement.",
+      "Pour deux cas simples, un « if » suffit largement.",
       "Celui qui utilise la classe doit connaître les stratégies disponibles.",
       "En TypeScript, une simple fonction peut parfois remplacer une classe.",
     ],

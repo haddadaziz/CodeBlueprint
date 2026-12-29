@@ -42,6 +42,7 @@ export default function HomePage() {
             width={480}
             height={300}
             loading="eager"
+            fetchPriority="high"
             className="h-auto w-full rounded"
           />
         </div>
@@ -58,7 +59,7 @@ export default function HomePage() {
             </p>
             <p className="mt-4">
               Les connaître aide à mieux organiser son code, et aussi à se comprendre dans une
-              équipe. Dire « j&apos;ai utilisé un Observer » est plus rapide que d&apos;expliquer
+              équipe. Dire «&nbsp;j&apos;ai utilisé un Observer&nbsp;» est plus rapide que d&apos;expliquer
               toutes les classes.
             </p>
           </section>

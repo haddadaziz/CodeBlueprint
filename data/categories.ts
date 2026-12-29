@@ -11,9 +11,9 @@ export const categories: Category[] = [
     slug: "creational",
     name: "Creational",
     frenchName: "Patterns de création",
-    summary: "Comment créer les objets sans écrire des « new » partout dans le code.",
+    summary: "Comment créer les objets sans écrire des « new » partout dans le code.",
     description: [
-      "Les patterns de création s'occupent d'une seule question : qui crée les objets, et comment ? Quand on écrit « new » à plein d'endroits, le code devient dépendant de classes précises et il est difficile à modifier.",
+      "Les patterns de création s'occupent d'une seule question : qui crée les objets, et comment ? Quand on écrit « new » à plein d'endroits, le code devient dépendant de classes précises et il est difficile à modifier.",
       "Avec ces patterns, la création est regroupée à un endroit clair. Le reste du programme utilise les objets sans savoir comment ils ont été construits.",
     ],
   },
@@ -33,7 +33,7 @@ export const categories: Category[] = [
     frenchName: "Patterns de comportement",
     summary: "Comment les objets communiquent et se partagent le travail.",
     description: [
-      "Les patterns de comportement s'intéressent aux échanges entre les objets : qui fait quoi, et qui prévient qui ?",
+      "Les patterns de comportement s'intéressent aux échanges entre les objets : qui fait quoi, et qui prévient qui ?",
       "Ils permettent de changer un comportement ou d'ajouter un nouvel objet dans la discussion sans réécrire ceux qui existent déjà.",
     ],
   },
