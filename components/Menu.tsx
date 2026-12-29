@@ -10,6 +10,7 @@ const links = [
   { href: "/categories/creational", label: "Creational" },
   { href: "/categories/structural", label: "Structural" },
   { href: "/categories/behavioral", label: "Behavioral" },
+  { href: "/visualiseur-3d", label: "Visualiseur 3D" },
 ];
 
 export default function Menu() {
