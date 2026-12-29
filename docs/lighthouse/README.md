@@ -31,7 +31,7 @@ Objectifs du cahier des charges : Performance ≥ 90, SEO ≥ 95, Accessibilité
 ## Correction après le premier audit
 
 Le premier audit donnait déjà 100 sur l'accueil et 99 sur le cours en mobile. Lighthouse signalait
-que l'image principale n'était pas prioritaire. J'ai ajouté `fetchPriority="high"` sur cette image
+que l'image principale n'était pas prioritaire. On a donc ajouté `fetchPriority="high"` sur cette image
 et l'avertissement a disparu. Le score du cours est passé de 99 à 98 : c'est la variation normale
 entre deux mesures, la correction n'a pas changé le temps d'affichage.
 
