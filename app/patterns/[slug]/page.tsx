@@ -5,11 +5,12 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import Breadcrumb from "@/components/Breadcrumb";
 import CodeBlock from "@/components/CodeBlock";
+import JsonLd from "@/components/JsonLd";
 import PatternCard from "@/components/PatternCard";
 import SlideIn from "@/components/SlideIn";
 import { getCategory } from "@/data/categories";
 import { getPattern, patterns } from "@/data/patterns";
-import { createMetadata } from "@/lib/metadata";
+import { createMetadata, SITE_NAME, SITE_URL } from "@/lib/metadata";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -47,8 +48,41 @@ export default async function PatternPage({ params }: Props) {
   const index = patterns.indexOf(pattern);
   const otherPatterns = [1, 2].map((n) => patterns[(index + n) % patterns.length]);
 
+  const url = `${SITE_URL}/patterns/${slug}`;
+
+  // Données structurées pour les moteurs de recherche
+  const articleJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    headline: pattern.title,
+    description: pattern.summary,
+    articleSection: category.name,
+    inLanguage: "fr",
+    url,
+    image: `${SITE_URL}/images/${slug}.svg`,
+    isPartOf: { "@type": "WebSite", name: SITE_NAME, url: SITE_URL },
+  };
+
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Accueil", item: SITE_URL },
+      { "@type": "ListItem", position: 2, name: "Catalogue", item: `${SITE_URL}/patterns` },
+      {
+        "@type": "ListItem",
+        position: 3,
+        name: category.name,
+        item: `${SITE_URL}/categories/${category.slug}`,
+      },
+      { "@type": "ListItem", position: 4, name: pattern.title, item: url },
+    ],
+  };
+
   return (
     <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6">
+      <JsonLd data={articleJsonLd} />
+      <JsonLd data={breadcrumbJsonLd} />
       <Breadcrumb
         items={[
           { label: "Accueil", href: "/" },
@@ -68,6 +102,7 @@ export default async function PatternPage({ params }: Props) {
             width={480}
             height={300}
             loading="eager"
+            fetchPriority="high"
             className="mt-8 h-auto w-full max-w-2xl rounded border border-line"
           />
         </header>
