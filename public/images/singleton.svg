@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="300" viewBox="0 0 480 300" font-family="Arial, Helvetica, sans-serif" font-size="16">
+<defs>
+<pattern id="grille" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#dfe8f4"/></pattern>
+<marker id="fleche" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#10243e"/></marker>
+</defs>
+<rect width="480" height="300" fill="#ffffff"/>
+<rect width="480" height="300" fill="url(#grille)"/>
+<rect x="30" y="40" width="140" height="50" fill="#ffffff" stroke="#10243e" stroke-width="2"/>
+<text x="100" y="70" text-anchor="middle" font-weight="bold" fill="#10243e">Page produit</text>
+<rect x="310" y="40" width="140" height="50" fill="#ffffff" stroke="#10243e" stroke-width="2"/>
+<text x="380" y="70" text-anchor="middle" font-weight="bold" fill="#10243e">Menu</text>
+<rect x="130" y="160" width="220" height="116" fill="#ffffff" stroke="#a8420f" stroke-width="2"/>
+<path d="M130 192H350" stroke="#a8420f" stroke-width="2"/>
+<text x="240" y="182" text-anchor="middle" font-weight="bold" fill="#a8420f">Panier</text>
+<text x="142" y="214" fill="#10243e">- instance</text>
+<text x="142" y="236" fill="#10243e">- constructor()</text>
+<text x="142" y="258" fill="#10243e">+ getInstance()</text>
+<path d="M100 90V200H128" fill="none" stroke="#10243e" stroke-width="2" marker-end="url(#fleche)"/>
+<path d="M380 90V200H352" fill="none" stroke="#10243e" stroke-width="2" marker-end="url(#fleche)"/>
+<text x="108" y="130" text-anchor="start" fill="#4a5d78" font-size="14">getInstance()</text>
+<text x="372" y="130" text-anchor="end" fill="#4a5d78" font-size="14">getInstance()</text>
+</svg>

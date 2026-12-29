@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="300" viewBox="0 0 480 300" font-family="Arial, Helvetica, sans-serif" font-size="16">
+<defs>
+<pattern id="grille" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#dfe8f4"/></pattern>
+<marker id="fleche" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#10243e"/></marker>
+</defs>
+<rect width="480" height="300" fill="#ffffff"/>
+<rect width="480" height="300" fill="url(#grille)"/>
+<rect x="20" y="95" width="180" height="110" fill="#ffffff" stroke="#1b6b45" stroke-width="2"/>
+<path d="M20 127H200" stroke="#1b6b45" stroke-width="2"/>
+<text x="110" y="117" text-anchor="middle" font-weight="bold" fill="#1b6b45">Chaine</text>
+<text x="32" y="149" fill="#10243e">+ abonner()</text>
+<text x="32" y="171" fill="#10243e">+ desabonner()</text>
+<text x="32" y="193" fill="#10243e">+ publier()</text>
+<rect x="320" y="50" width="140" height="56" fill="#ffffff" stroke="#10243e" stroke-width="2"/>
+<text x="390" y="83" text-anchor="middle" font-weight="bold" fill="#10243e">Sara</text>
+<rect x="320" y="194" width="140" height="56" fill="#ffffff" stroke="#10243e" stroke-width="2"/>
+<text x="390" y="227" text-anchor="middle" font-weight="bold" fill="#10243e">Omar</text>
+<path d="M200 130H260V78H318" fill="none" stroke="#10243e" stroke-width="2" marker-end="url(#fleche)"/>
+<path d="M200 170H260V222H318" fill="none" stroke="#10243e" stroke-width="2" marker-end="url(#fleche)"/>
+<text x="252" y="64" text-anchor="middle" fill="#4a5d78" font-size="14">notifier()</text>
+<text x="252" y="246" text-anchor="middle" fill="#4a5d78" font-size="14">notifier()</text>
+</svg>
